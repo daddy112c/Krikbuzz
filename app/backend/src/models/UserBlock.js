@@ -1,0 +1,32 @@
+import mongoose from 'mongoose';
+
+const userBlockSchema = new mongoose.Schema(
+    {
+        matchId: {
+            type: String,
+            required: true,
+        },
+        blockerId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true,
+        },
+        blockedUserId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true,
+        },
+    },
+    {
+        timestamps: { createdAt: true, updatedAt: false },
+        versionKey: false,
+    },
+);
+
+userBlockSchema.index(
+    { matchId: 1, blockerId: 1, blockedUserId: 1 },
+    { unique: true },
+);
+userBlockSchema.index({ blockerId: 1, matchId: 1 });
+
+export const UserBlock = mongoose.model('UserBlock', userBlockSchema);

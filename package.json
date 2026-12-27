@@ -1,0 +1,28 @@
+{
+    "name": "krikbuzz-live",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Premium real-time cricket scores, predictions, fan chat and AI match insights.",
+    "workspaces": [
+        "app/frontend",
+        "app/backend"
+    ],
+    "scripts": {
+        "dev": "concurrently -n backend,frontend -c green,cyan \"npm run dev -w @krikbuzz/backend\" \"npm run dev -w @krikbuzz/frontend\"",
+        "dev:backend": "npm run dev -w @krikbuzz/backend",
+        "dev:frontend": "npm run dev -w @krikbuzz/frontend",
+        "build": "npm run build -w @krikbuzz/frontend",
+        "start": "npm run start -w @krikbuzz/backend",
+        "test": "npm run test --workspaces --if-present"
+    },
+    "devDependencies": {
+        "concurrently": "^9.1.2"
+    },
+    "engines": {
+        "node": ">=20.0.0",
+        "npm": ">=10.0.0"
+    },
+    "allowScripts": {
+        "bcrypt@5.1.1": true
+    }
+}
